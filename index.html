@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Home network plan</title>
+<meta name="claude:search" content="A home network plan with an interactive 3D cutaway model of a house showing cables and devices, a shopping list with prices, links and tick boxes, and links to setup guides.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css"></head><body>
+<nav class="site" aria-label="Pages"><a href="index.html" aria-current=page>Shopping list</a><a href="rack.html">Cabinet and cabling</a><a href="network.html">UniFi network</a><a href="home-assistant.html">Home Assistant</a><a href="router.html">Router upgrade</a></nav>
+<style>
+#stage{position:relative;height:max(620px,min(calc(100vh - 66px),960px));background:var(--sage);overflow:hidden;--in-l:0;--in-t:20;--in-b:110;--in-r:0}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;outline-offset:-4px}#stage canvas:active{cursor:grabbing}
+.intro{position:absolute;left:var(--pad);top:clamp(20px,5vh,64px);width:min(36vw,500px);pointer-events:none}.intro>*{pointer-events:auto}.intro p{font-size:19px;max-width:36ch}.intro h1{pointer-events:none}
+.key{list-style:none;padding:0;margin:22px 0 0;font-size:16px}.key li{display:flex;align-items:center;gap:12px;margin:8px 0}.key i{width:34px;height:6px;border-radius:3px;flex:none}
+.tag{position:absolute;left:0;top:0;padding:0;min-height:0;border-radius:0;will-change:transform}.tag span{position:absolute;bottom:13px;left:0;transform:translateX(-50%);white-space:nowrap;background:var(--bg);color:var(--ink);font-size:14px;line-height:1;padding:8px 11px;border-radius:15px;box-shadow:0 2px 9px #0003}.tag::before{content:"";position:absolute;width:12px;height:12px;margin:-6px;border-radius:50%;background:var(--bg);border:3px solid #20282a;box-sizing:border-box;box-shadow:0 1px 5px #0005}.tag::after{content:"";position:absolute;inset:-22px;width:44px;height:44px}
+.tag:hover span,.tag[aria-pressed=true] span{background:var(--brick);color:var(--bg)}.tag[aria-pressed=true]{z-index:3}.tag.off{display:none}
+.tag.l span{transform:translate(calc(-100% - 30px),var(--dy,0px));bottom:-15px}.tag.r span{transform:translate(12px,0);bottom:-15px}.tag i{position:absolute;right:0;top:0;height:2px;background:var(--bg);transform-origin:100% 50%;width:var(--len,0px);rotate:var(--rot,0deg)}
+.ctl{position:absolute;left:var(--pad);right:var(--pad);bottom:24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;pointer-events:none}.ctl>*{pointer-events:auto}
+.info{position:absolute;left:var(--pad);bottom:100px;width:min(32vw,360px);background:var(--bg);border-radius:4px 24px 24px 24px;padding:20px 22px;box-shadow:0 12px 40px #0002}.info p{font-size:16px;margin:.5em 0 0}.info button{position:absolute;right:6px;top:6px;width:44px;padding:0;font-size:22px}
+#nogl{position:absolute;inset:auto var(--pad) 100px;text-align:center}
+@media(max-width:860px){#stage{height:auto;padding:14px var(--pad) 22px;overflow:visible}.intro{position:static;width:auto}.key{display:flex;flex-wrap:wrap;gap:2px 18px;margin-top:12px}.key i{width:20px}#view{position:relative;height:118vw;max-height:680px;margin:0 calc(var(--pad)*-1);overflow:hidden}.ctl{position:static;justify-content:center}.seg button{padding:10px 12px;font-size:15px}.info{position:relative;inset:auto;width:auto;margin:0 0 14px;box-shadow:none}.tag span{font-size:12.5px;padding:6px 8px}}
+@media(min-width:861px){#view{position:absolute;inset:0}}
+.lh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px 40px;margin-bottom:36px}.lh .big{font:600 clamp(48px,7vw,104px)/.9 "Funnel Display",sans-serif;letter-spacing:-.05em;font-variant-numeric:tabular-nums}.lh p{margin:.6em 0 0}
+.goods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px clamp(16px,2vw,30px)}
+.good .pic{position:relative;background:var(--pic);border-radius:4px 28px 28px 28px;overflow:hidden}.good .pic img{width:100%;height:auto;transition:transform .5s cubic-bezier(.2,.8,.2,1)}.good:hover .pic img{transform:scale(1.05)}.good label{position:absolute;right:0;top:0;padding:14px;display:flex}
+.good .pr{display:flex;align-items:baseline;gap:8px;margin:14px 0 4px;font:600 28px/1 "Funnel Display",sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.good .pr small{font:500 14px/1 "Funnel Sans",sans-serif;color:var(--soft);letter-spacing:0}.good p{font-size:16px;margin:.4em 0;color:var(--soft)}.good .ln{display:flex;flex-wrap:wrap;gap:4px 16px;font-weight:600}.good .ln a{color:var(--ink)}.good .ln a{padding:4px 0}
+.good.done .pic img{opacity:.35}.good.done h3,.good.done .pr{color:var(--soft);text-decoration:line-through}
+@media(max-width:1000px){.goods{grid-template-columns:1fr 1fr}}@media(max-width:520px){.goods{grid-template-columns:1fr;gap:26px}.good{display:grid;grid-template-columns:132px 1fr;gap:0 16px}.good .pic{align-self:start}.good label{padding:7px}.good .pr{margin-top:2px;font-size:24px}}
+.up{background:var(--sage)}.up .good .pic{background:light-dark(#e3e8db,#66766b)}.up .good p{color:inherit}
+.when{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:0 0 44px}.when div{background:color-mix(in srgb,var(--bg) 40%,transparent);padding:18px 22px}.when div:first-child{border-radius:4px 0 0 24px}.when div:last-child{border-radius:0 24px 24px 0}.when b{display:block;font:600 22px/1.2 "Funnel Display",sans-serif}.when p{margin:.2em 0 0}@media(max-width:700px){.when{grid-template-columns:1fr}.when div,.when div:first-child,.when div:last-child{border-radius:4px}}
+.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:44px clamp(28px,5vw,80px)}.trio h2{font-size:28px;margin-bottom:12px}.trio dl{margin:0}.trio dl div{display:grid;grid-template-columns:1fr auto;gap:0 16px;padding:11px 0;border-bottom:1px solid var(--line)}.trio dt,.trio dd{margin:0}.trio dd{font-weight:650}.trio dt span{display:block;color:var(--soft);font-size:15px}
+.guides{display:grid;grid-template-columns:repeat(4,1fr);background:var(--sage)}.guides a{text-decoration:none;padding:26px clamp(16px,2.4vw,40px) 10px;display:flex;flex-direction:column;justify-content:space-between}.guides a:hover{background:var(--pic);color:inherit}.guides b{font:600 24px/1.15 "Funnel Display",sans-serif;letter-spacing:-.02em}.guides span{display:block;margin-top:6px}@media(max-width:900px){.guides{grid-template-columns:1fr 1fr}}
+</style>
+<header id="stage">
+<div class="intro"><h1>Your house, wired properly</h1><p>One small cabinet, WiFi on both floors and a server for Home Assistant. Drag to turn the house, or tap a device to see where its cable goes.</p>
+<ul class="key"><li><i style="background:#e2371f"></i>Internet from the street</li><li><i style="background:#1f5ff0"></i>Network and power</li><li><i style="background:#f0a916"></i>Network only</li></ul></div>
+<div id="view"><canvas role="img" aria-label="3D model of the house, showing the cabinet in the utility room and the cables to each room" tabindex="0"></canvas>
+<button class="tag l" data-dev="fibre"><i></i><span>Fibre box</span></button><button class="tag l" data-dev="udr"><i></i><span>Dream Router</span></button><button class="tag l" data-dev="gateway"><i></i><span>New router</span></button><button class="tag r" data-dev="switch"><span>Switch</span></button><button class="tag l" data-dev="lenovo"><i></i><span>Home Assistant</span></button><button class="tag" data-dev="down"><span>Dining room U6+</span></button><button class="tag" data-dev="up"><span>Upstairs U6+</span></button><button class="tag l" data-dev="flex"><i></i><span>Flex Mini</span></button><button class="tag l" data-dev="appletv"><i></i><span>Apple TV</span></button><button class="tag l" data-dev="tv"><i></i><span>TV</span></button><button class="tag l" data-dev="pc"><i></i><span>Gaming PC</span></button><button class="tag r" data-dev="doorbell"><span>Doorbell</span></button>
+<p id="nogl" hidden>This browser can’t show the 3D house. The port table on the cabinet page has the same information.</p></div>
+<div class="info" id="info" role="status" hidden><button id="shut" aria-label="Close">×</button><h3 id="in"></h3><p id="ip"></p></div>
+<div class="ctl"><div class="seg" role="group" aria-label="View of the house"><button data-v="outside">Outside</button><button data-v="open">Opened</button><button data-v="ground">Downstairs</button><button data-v="upstairs">Upstairs</button></div>
+<div class="seg" role="group" aria-label="Stage"><button data-s="0">Now</button><button data-s="1">After router upgrade</button></div></div>
+</header>
+<main>
+<section class="pad" id="list"><div class="lh"><div><div class="big" id="left"></div><p id="leftt"></p></div><div><div class="seg" style="background:var(--field)" role="group" aria-label="What to buy"><button data-s="0">Buy now</button><button data-s="1">With router upgrade</button></div> <button class="solid" id="copy">Copy list</button><p id="msg" role="status"></p></div></div>
+<div class="lh" style="margin-bottom:26px"><h2>Buy now</h2><h2 id="sum1"></h2></div><div class="goods" id="l1"></div></section>
+<section class="pad up" id="stage2"><div class="lh" style="margin-bottom:26px"><h2>Router upgrade</h2><h2 id="sum2"></h2></div>
+<div class="when"><div><b>500 Mbps or less</b><p>Wait. You’d notice little difference.</p></div><div><b>Around 1 Gbps</b><p>Optional. You gain full speed with threat scanning on.</p></div><div><b>Above 1 Gbps</b><p>Buy both stages now. The Dream Router’s ports stop at 1 Gbps.</p></div></div>
+<div class="goods" id="l2"></div></section>
+<section class="pad trio">
+<div><h2>Later, if you need it</h2><dl><div><dt><a href="https://eu.store.ui.com/eu/en/category/network-storage/products/unas-2">UNAS 2 storage server</a><span>Was sold out when last checked</span></dt><dd>€237</dd></div><div><dt><a href="https://www.amazon.ie/WD-Plus-Internal-Hard-Drive/dp/B0BNJDZ173">Two 4TB NAS drives</a><span>Mirrored, so 4TB usable</span></dt><dd>€469</dd></div><div><dt><a href="https://eu.store.ui.com/eu/en/category/all-wifi">U7 Lite access point</a><span>WiFi 7 replacement for a U6+</span></dt><dd>€120</dd></div></dl></div>
+<div><h2>You already own</h2><ul><li>Dream Router</li><li>Two U6+ access points, one unused</li><li>Flex Mini switch, in the living room for the Apple TV, gaming PC and TV</li><li>G4 Doorbell Pro and two WiFi chimes</li><li>Patch panel with cable to the hall, living room, dining room and main bedroom</li></ul></div>
+<div><h2>Before you pay</h2><ul><li><b>Delivery isn’t included.</b> No shop’s charge to Ireland could be confirmed.</li><li><b>Prices include 23% VAT</b> and Ubiquiti’s memory surcharge. They were gathered on 29 December 2026, some from older saved pages, so check the live price.</li><li><b>Buy from sellers dispatching in the EU</b> to avoid customs charges. <a href="https://www.revenue.ie/en/customs/individuals/buying-online-personal/index.aspx">Revenue’s rules</a></li></ul></div></section>
+<nav class="guides" aria-label="Setup guides"><a href="rack.html"><div><b>Cabinet and cabling</b><span>Mount it and connect each room</span></div><img src="img/rack.webp" alt="" width="1200" height="900" loading="lazy"></a><a href="network.html"><div><b>UniFi network</b><span>Best settings for WiFi and security</span></div><img src="img/net.webp" alt="" width="1200" height="900" loading="lazy"></a><a href="home-assistant.html"><div><b>Home Assistant</b><span>Set up the Lenovo</span></div><img src="img/ha.webp" alt="" width="1200" height="900" loading="lazy"></a><a href="router.html"><div><b>Router upgrade</b><span>Swap over without losing settings</span></div><img src="img/router.webp" alt="" width="1200" height="900" loading="lazy"></a></nav>
+</main>
+
+<script src="app.js"></script><script src="three.js"></script><script src="models.js"></script><script src="house.js"></script><script>{
+const I=[
+{id:'cab',s:1,n:'10-inch wall cabinet, 9U',p:64.56,w:'300mm deep, lockable, glass door. Leaves room for a NAS.',l:[['FreeTV.ie','https://www.freetv.ie/rack-mount-cabinet/']]},
+{id:'shelf',s:1,n:'Two 1U vented shelves',q:2,p:11.06,w:'For the future router and switch. Bought now to save a second delivery.',l:[['FreeTV.ie','https://www.freetv.ie/networking/cabinets/10-inch/']]},
+{id:'pc',s:1,n:'Lenovo M720q Tiny, refurbished',p:214,w:'8GB memory and a 256GB SSD is plenty for Home Assistant.',l:[['Refurbed.ie','https://www.refurbed.ie/c/desktops/'],['Creative IT, 16GB, €269','https://creative-it.ie/product-category/pcs/']]},
+{id:'bits',s:1,n:'Patch leads and a 4-way strip',p:25,e:1,w:'About six short Cat6 leads. You also need a USB stick of 4GB or more. Any local shop.',l:[]},
+{id:'ucg',s:2,n:'Cloud Gateway Fiber',p:333,w:'The new router. It has no WiFi, so both U6+ units must be up first.',l:[['Paradigit.ie','https://www.paradigit.ie/ubiquiti-unifi-cloud-gateway-fiber/21769706/product'],['Ubiquiti, about €338','https://eu.store.ui.com/eu/en/products/ucg-fiber']]},
+{id:'sw',s:2,n:'Switch Lite 8 PoE',p:133.95,w:'Powers both access points. Order with the tray to share delivery.',l:[['Ubiquiti','https://eu.store.ui.com/eu/en/products/usw-lite-8-poe'],['Paradigit.ie, €137','https://www.paradigit.ie/ubiquiti-unifi-usw-lite-8-poe/21037828/product'],['Amazon.ie','https://www.amazon.ie/Ubiquiti-USW-LITE-8-POE-UniFi/dp/B08MBRKG2Q']]},
+{id:'tray',s:2,n:'M.2 SSD tray',p:20.91,w:'Holds the recording drive inside the new router.',l:[['Ubiquiti','https://eu.store.ui.com/eu/en/category/accessories-installations/products/uacc-ssd-tray']]},
+{id:'ssd',s:2,n:'500GB NVMe SSD',p:100,e:1,w:'Stores doorbell recordings. Must be M.2 NVMe, not SATA.',l:[['Amazon.ie','https://www.amazon.ie/m2-nvme-2280-ssd/s?k=m2+nvme+2280+ssd']]}];
+const D={
+fibre:['Fibre box','Your internet arrives here. Its cable runs to the patch panel in the utility room, then into the router’s WAN port.'],
+udr:['Dream Router','Runs the network, records the doorbell and powers both access points. It stays on top of the cabinet so the metal doesn’t block its WiFi.'],
+gateway:['Cloud Gateway Fiber','Replaces the Dream Router. Its port for the NAS stays free, ready for full speed.'],
+switch:['Switch Lite 8 PoE','Connects every room and powers both access points.'],
+lenovo:['Lenovo running Home Assistant','Stands on the cabinet floor.',' It uses LAN 1 on the Dream Router.',' It plugs into the switch.'],
+down:['Dining room U6+','Your spare access point, now covering downstairs and the doorbell.',' It uses LAN 4, which also powers it.',' A PoE port on the switch powers it.'],
+up:['Upstairs U6+','The cable comes up to the main bedroom, then out to the landing.',' It uses LAN 3, which also powers it.',' A PoE port on the switch powers it.'],
+flex:['Flex Mini','Splits the living room cable between the Apple TV, gaming PC and TV.',' It uses LAN 2.',' It plugs into the switch.'],
+appletv:['Apple TV','Wired through the Flex Mini.'],tv:['TV','Wired through the Flex Mini.'],pc:['Gaming PC','Wired through the Flex Mini. All three share one 1 Gbps cable back to the router.'],
+doorbell:['G4 Doorbell Pro','On WiFi. It was using the upstairs access point, so check that it moves to the dining room one.']};
+const $=i=>document.getElementById(i),eur=(n,d=2)=>'€'+n.toFixed(d),cost=i=>i.p*(i.q||1),got=i=>store.get('buy-'+i.id)==='1',sum=a=>a.reduce((t,i)=>t+cost(i),0);
+let both=store.get('both')==='1',sel=null,house=null;
+const card=i=>`<article class="good" id="i-${i.id}"><div class="pic"><img src="img/${i.id}.webp" alt="" width="800" height="600"><label title="Bought"><input type="checkbox" id="c-${i.id}" aria-label="Bought: ${i.n}"></label></div><div><div class="pr">${eur(cost(i))}<small>${i.e?'my estimate':i.q?eur(i.p)+' each':''}</small></div><h3>${i.n}</h3><p>${i.w}</p><p class="ln">${i.l.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}</p></div></article>`;
+for(const s of[1,2])$('l'+s).innerHTML=I.filter(i=>i.s===s).map(card).join('');
+const info=()=>{$('info').hidden=!sel;if(sel){const d=D[sel];$('in').textContent=d[0];$('ip').textContent=d[1]+(d[both?3:2]||'')}};
+const draw=()=>{const A=I.filter(i=>both||i.s===1),L=A.filter(i=>!got(i));
+ for(const i of I){$('c-'+i.id).checked=got(i);$('i-'+i.id).classList.toggle('done',got(i))}
+ $('left').textContent=L.length?eur(sum(L),0):'All bought';$('leftt').textContent=L.length?`left to buy, before delivery. ${A.length-L.length} of ${A.length} items ticked.`:'Next, mount the cabinet.';
+ $('sum1').textContent=eur(sum(I.filter(i=>i.s===1)),0);$('sum2').textContent=eur(sum(I.filter(i=>i.s===2)),0)+' more';$('stage2').hidden=!both;
+ for(const b of document.querySelectorAll('[data-s]'))b.setAttribute('aria-pressed',(b.dataset.s==='1')===both);
+ if(both?sel==='udr':sel==='gateway'||sel==='switch'){house?.select(null)}house?.setStage(both);info()};
+for(const i of I)$('c-'+i.id).onchange=e=>{store.put('buy-'+i.id,e.target.checked?'1':'0');draw()};
+for(const b of document.querySelectorAll('[data-s]'))b.onclick=()=>{both=b.dataset.s==='1';store.put('both',both?'1':'0');draw()};
+$('copy').onclick=async()=>{const t=I.filter(i=>both||i.s===1);try{await navigator.clipboard.writeText('Home network shopping list\n'+t.map(i=>`- ${i.n}: ${i.e?'about ':''}${eur(cost(i))}${i.l[0]?' '+i.l[0][1]:''}`).join('\n')+'\nTotal before delivery: about '+eur(sum(t),0));$('msg').textContent='List copied, with links.'}catch{$('msg').textContent='The browser blocked copying.'}};
+draw();
+try{
+ const st=$('stage'),vw=$('view'),wide=matchMedia('(min-width:861px)');
+ const ins=()=>{const w=wide.matches;for(const[k,v]of Object.entries(w?{l:innerWidth*.33,r:30,t:34,b:96}:{l:26,r:26,t:26,b:20}))vw.style.setProperty('--in-'+k,v)};ins();addEventListener('resize',ins);
+ house=House(vw,{onselect:k=>{sel=k;info()},onview:v=>{for(const b of document.querySelectorAll('[data-v]'))b.setAttribute('aria-pressed',b.dataset.v===v);if(sel&&v==='outside'&&sel!=='doorbell')house?.select(null)}});
+ for(const b of document.querySelectorAll('[data-v]'))b.onclick=()=>{clearTimeout(auto);house.go(b.dataset.v)};
+ $('shut').onclick=()=>house.select(null);
+ vw.querySelector('canvas').onkeydown=e=>{const k={ArrowLeft:-.15,ArrowRight:.15}[e.key];if(k){e.preventDefault();house.turn(k)}};
+ house.setStage(both);house.go('outside',0);
+ // open the house once on arrival, unless the person gets there first
+ var auto=setTimeout(()=>house.go('open'),1800);vw.addEventListener('pointerdown',()=>clearTimeout(auto),{once:true});
+}catch(e){console.warn(e);$('nogl').hidden=false;document.querySelectorAll('.tag,.ctl .seg:first-child').forEach(t=>t.hidden=true)}
+}</script>
+
+</body></html>
