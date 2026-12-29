@@ -189,5 +189,5 @@ const frame=n=>{requestAnimationFrame(frame);if(!on||document.hidden)return;if(t
  const t=calm?.35:n/1000;for(const k in runs){const r=runs[k];if(!r.dots||!r.curve)continue;r.dots.forEach((d,i)=>{d.visible=!calm&&net.visible;if(d.visible)r.curve.getPointAt((t*1.5/r.len+i/r.dots.length)%1,d.position)})}
  for(const w of waves){const u=(t*.32+w.o)%1;w.w.scale.setScalar(.25+u*2.3);w.w.material.opacity=(st.cut<.1&&(w.k!=='udr'||!stage))?.55*Math.pow(1-u,1.6):0}
  R.render(S,cam);place()};requestAnimationFrame(frame);
-return{cam,O,go,setStage,select,zoom(f){zoom=Math.min(2.2,Math.max(.7,zoom*f));const o=cam.position.clone().sub(O.target);cam.position.copy(O.target).add(o.divideScalar(f))},turn(a){const o=cam.position.clone().sub(O.target).applyAxisAngle(V(0,1,0),a);cam.position.copy(O.target).add(o)},reset(){zoom=1;go(view,900)},get view(){return view},_:{st,apply,VW}};
+return{cam,O,go,setStage,select,zoom(f){zoom=Math.min(2.2,Math.max(.7,zoom*f));const o=cam.position.clone().sub(O.target);cam.position.copy(O.target).add(o.divideScalar(f))},turn(a){const o=cam.position.clone().sub(O.target).applyAxisAngle(V(0,1,0),a);cam.position.copy(O.target).add(o)},reset(){zoom=1;go(view,900)},get view(){return view},_:{st,apply,VW,S,R,sun,root,net,waves,fl,dev}};
 };
